@@ -1,0 +1,77 @@
+# Archivos y directorios a ignorar en el contexto de Docker
+
+# Binarios y artefactos de compilación
+**/bin/
+**/obj/
+**/out/
+**/TestResults/
+
+# Archivos de Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# Archivos de base de datos
+*.db
+*.db-shm
+*.db-wal
+
+# Archivos de logs
+*.log
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!**/packages/build/
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentación y archivos de configuración
+*.md
+LICENSE
+.editorconfig
+
+# Archivos de prueba
+**/TestResults/
+
+# macOS
+.DS_Store
+
+# Archivos temporales
+*.tmp
+*.temp
+~$*
+
+# Node modules (si hay frontend)
+node_modules/
+npm-debug.log*
+
+# Archivos de publicación
+**/Properties/PublishProfiles/
+
+# Secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json

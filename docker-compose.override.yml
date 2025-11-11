@@ -1,0 +1,17 @@
+# Configuración de override para desarrollo local
+# Este archivo se combina automáticamente con docker-compose.yml
+
+services:
+  api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    volumes:
+      # Montar código fuente para hot-reload (desarrollo)
+      - ./MarcasAutosApi:/src/MarcasAutosApi:ro
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+
+
+

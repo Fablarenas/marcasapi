@@ -1,0 +1,124 @@
+### Variables
+@baseUrl = https://localhost:7xxx
+@contentType = application/json
+
+### 1. Obtener todas las marcas
+GET {{baseUrl}}/api/MarcasAuto
+Accept: {{contentType}}
+
+### 2. Obtener marca por ID
+GET {{baseUrl}}/api/MarcasAuto/1
+Accept: {{contentType}}
+
+### 3. Obtener marcas activas
+GET {{baseUrl}}/api/MarcasAuto/activas
+Accept: {{contentType}}
+
+### 4. Obtener marcas por país (Japón)
+GET {{baseUrl}}/api/MarcasAuto/pais/Japón
+Accept: {{contentType}}
+
+### 5. Obtener marcas por país (Alemania)
+GET {{baseUrl}}/api/MarcasAuto/pais/Alemania
+Accept: {{contentType}}
+
+### 6. Crear una nueva marca (BMW)
+POST {{baseUrl}}/api/MarcasAuto
+Content-Type: {{contentType}}
+
+{
+  "nombre": "BMW",
+  "paisOrigen": "Alemania",
+  "anoFundacion": 1916,
+  "activa": true
+}
+
+### 7. Crear una nueva marca (Ferrari)
+POST {{baseUrl}}/api/MarcasAuto
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Ferrari",
+  "paisOrigen": "Italia",
+  "anoFundacion": 1947,
+  "activa": true
+}
+
+### 8. Crear una nueva marca (Tesla)
+POST {{baseUrl}}/api/MarcasAuto
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Tesla",
+  "paisOrigen": "Estados Unidos",
+  "anoFundacion": 2003,
+  "activa": true
+}
+
+### 9. Actualizar una marca (ID 1 - cambiar nombre de Toyota a Toyota Motors)
+PUT {{baseUrl}}/api/MarcasAuto/1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Toyota Motors",
+  "paisOrigen": "Japón",
+  "anoFundacion": 1937,
+  "activa": true
+}
+
+### 10. Actualizar una marca (ID 2 - desactivar Ford)
+PUT {{baseUrl}}/api/MarcasAuto/2
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Ford",
+  "paisOrigen": "Estados Unidos",
+  "anoFundacion": 1903,
+  "activa": false
+}
+
+### 11. Eliminar una marca (ID 3)
+DELETE {{baseUrl}}/api/MarcasAuto/3
+
+### 12. Intentar crear marca con nombre duplicado (debe fallar)
+POST {{baseUrl}}/api/MarcasAuto
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Toyota",
+  "paisOrigen": "Japón",
+  "anoFundacion": 1937,
+  "activa": true
+}
+
+### 13. Intentar crear marca con datos inválidos (debe fallar)
+POST {{baseUrl}}/api/MarcasAuto
+Content-Type: {{contentType}}
+
+{
+  "nombre": "A",
+  "paisOrigen": "",
+  "anoFundacion": 1500,
+  "activa": true
+}
+
+### 14. Intentar obtener marca inexistente (debe retornar 404)
+GET {{baseUrl}}/api/MarcasAuto/999
+Accept: {{contentType}}
+
+### 15. Intentar actualizar marca inexistente (debe retornar 404)
+PUT {{baseUrl}}/api/MarcasAuto/999
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Marca Inexistente",
+  "paisOrigen": "País",
+  "activa": true
+}
+
+### 16. Intentar eliminar marca inexistente (debe retornar 404)
+DELETE {{baseUrl}}/api/MarcasAuto/999
+
+
+
+

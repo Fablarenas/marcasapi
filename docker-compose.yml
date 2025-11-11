@@ -1,0 +1,54 @@
+services:
+  # Servicio de PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: marcasautos-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: MarcasAutosDB
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Admin123!
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - marcasautos-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Servicio de la API
+  api:
+    build:
+      context: .
+      dockerfile: MarcasAutosApi/Dockerfile
+    container_name: marcasautos-api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=MarcasAutosDB;Username=postgres;Password=Admin123!
+    ports:
+      - "8080:8080"
+    networks:
+      - marcasautos-network
+
+# Redes
+networks:
+  marcasautos-network:
+    driver: bridge
+    name: marcasautos-network
+
+# Volúmenes
+volumes:
+  postgres_data:
+    name: marcasautos-postgres-data
+    driver: local
+

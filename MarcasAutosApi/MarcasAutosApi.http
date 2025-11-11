@@ -1,0 +1,6 @@
+@MarcasAutosApi_HostAddress = http://localhost:5194
+
+GET {{MarcasAutosApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
